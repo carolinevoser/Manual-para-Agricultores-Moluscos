@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual para Agricultores Orgânicos — IOC/Fiocruz</title>
+<meta name="description" content="Guia prático sobre reconhecimento, prevenção e manejo da malacofauna terrestre associada a nematódeos. Produto técnico do Mestrado Profissional em Vigilância e Controle de Vetores — IOC/Fiocruz RJ.">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & VARIÁVEIS ── */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --verde:        #2D6A4F;
+    --verde-medio:  #40916C;
+    --verde-claro:  #D8F3DC;
+    --verde-escuro: #1B4332;
+    --laranja:      #D4622A;
+    --laranja-claro:#FDE8DC;
+    --bege:         #F8F5EE;
+    --bege2:        #EDE8DC;
+    --texto:        #2C2C2A;
+    --texto2:       #5F5E5A;
+    --branco:       #ffffff;
+    --ff-titulo:    'Playfair Display', Georgia, serif;
+    --ff-corpo:     'Source Sans 3', system-ui, sans-serif;
+    --radius-sm:    8px;
+    --radius-md:    12px;
+    --radius-lg:    16px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--ff-corpo);
+    background: var(--bege);
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── NAVEGAÇÃO ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--verde-escuro);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+    box-shadow: 0 2px 14px rgba(0,0,0,.28);
+  }
+  .nav-logo {
+    font-family: var(--ff-titulo);
+    color: #fff; font-size: 1rem;
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none;
+  }
+  .nav-logo i { font-size: 22px; color: #95D5B2; }
+  .nav-links { display: flex; gap: 2px; flex-wrap: wrap; }
+  .nav-links a {
+    color: #B7E4C7; text-decoration: none;
+    font-size: .82rem; font-weight: 500;
+    padding: 6px 11px; border-radius: 6px;
+    transition: background .2s, color .2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,.13); color: #fff; }
+  .nav-hamburger { display: none; background: none; border: none; cursor: pointer; color: #fff; font-size: 26px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde) 55%, var(--verde-medio) 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.14);
+    color: #B7E4C7; font-size: .78rem; font-weight: 600;
+    padding: 6px 14px; border-radius: 20px;
+    letter-spacing: .05em; text-transform: uppercase;
+    margin-bottom: 1.4rem;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .hero h1 {
+    font-family: var(--ff-titulo);
+    color: #fff; font-size: clamp(1.9rem, 5vw, 3.2rem);
+    line-height: 1.15; max-width: 720px;
+    margin: 0 auto 1rem;
+  }
+  .hero h1 span { color: #95D5B2; }
+  .hero > p {
+    color: #B7E4C7; font-size: 1.05rem;
+    max-width: 560px; margin: 0 auto 2.2rem;
+  }
+  .hero-inst {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px; padding: .7rem 1.4rem;
+    max-width: 520px; margin: 0 auto 2rem;
+    text-align: left;
+  }
+  .hero-inst i { font-size: 24px; color: #95D5B2; flex-shrink: 0; }
+  .hero-inst .inst-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: #95D5B2; }
+  .hero-inst .inst-nome  { font-size: .9rem; color: #fff; font-weight: 500; line-height: 1.4; }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-primary {
+    background: #fff; color: var(--verde-escuro);
+    font-weight: 600; font-size: .95rem;
+    padding: 12px 24px; border-radius: var(--radius-sm);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.22); }
+  .btn-secondary {
+    background: transparent; color: #fff;
+    font-weight: 500; font-size: .95rem;
+    padding: 12px 24px; border-radius: var(--radius-sm);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid rgba(255,255,255,.4);
+    transition: background .2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,.1); }
+  .hero-stats { display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-family: var(--ff-titulo); color: #fff; font-size: 2rem; font-weight: 900; }
+  .hero-stat .lab { color: #95D5B2; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ── SEÇÕES ── */
+  section { padding: 4rem 1.5rem; }
+  .container { max-width: 900px; margin: 0 auto; }
+  .sec-title { font-family: var(--ff-titulo); font-size: 1.85rem; color: var(--verde-escuro); margin-bottom: .35rem; }
+  .sec-divider { width: 48px; height: 4px; background: var(--verde-medio); border-radius: 2px; margin-bottom: 1.2rem; }
+  .sec-sub { color: var(--texto2); font-size: .97rem; margin-bottom: 2rem; max-width: 640px; }
+
+  /* ── CAPÍTULOS ── */
+  .capitulos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .cap-card {
+    background: var(--branco); border-radius: var(--radius-md);
+    border: 1px solid #DDD8CE; padding: 1.25rem 1.25rem 1rem;
+    cursor: default; transition: transform .2s, box-shadow .2s;
+  }
+  .cap-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+  .cap-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: .8rem;
+  }
+  .cap-icon.verde   { background: var(--verde-claro); color: var(--verde); }
+  .cap-icon.laranja { background: var(--laranja-claro); color: var(--laranja); }
+  .cap-num   { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--texto2); font-weight: 600; margin-bottom: .2rem; }
+  .cap-titulo{ font-weight: 600; font-size: .95rem; color: var(--texto); margin-bottom: .4rem; line-height: 1.3; }
+  .cap-desc  { font-size: .82rem; color: var(--texto2); line-height: 1.5; }
+
+  /* ── ESPÉCIES ── */
+  .especies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 1rem; }
+  .especie-card { background: var(--branco); border: 1px solid #DDD8CE; border-radius: var(--radius-md); overflow: hidden; }
+  .especie-foto { height: 90px; display: flex; align-items: center; justify-content: center; font-size: 3rem; background: var(--verde-claro); }
+  .especie-info { padding: .75rem; }
+  .especie-nome { font-style: italic; font-size: .8rem; color: var(--verde-escuro); font-weight: 600; }
+  .especie-tipo { font-size: .72rem; color: var(--texto2); margin-top: 3px; line-height: 1.4; }
+
+  /* ── CICLO ── */
+  .ciclo-box {
+    background: var(--verde-escuro); border-radius: var(--radius-lg);
+    padding: 2rem; color: #fff; margin: 1.5rem 0;
+  }
+  .ciclo-box h3 { font-family: var(--ff-titulo); font-size: 1.2rem; color: #95D5B2; margin-bottom: 1.2rem; }
+  .ciclo-steps { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: center; }
+  .ciclo-step {
+    background: rgba(255,255,255,.1); border-radius: 10px;
+    padding: .8rem 1rem; text-align: center;
+    flex: 1; min-width: 120px;
+    border: 1px solid rgba(255,255,255,.14);
+  }
+  .ciclo-step .emoji { font-size: 1.8rem; display: block; margin-bottom: .4rem; }
+  .ciclo-step .label { font-size: .74rem; color: #B7E4C7; font-weight: 500; line-height: 1.4; }
+  .ciclo-arrow { color: #52B788; font-size: 1.2rem; flex-shrink: 0; }
+  .mitos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .mitos-box { border-radius: 10px; padding: 1rem 1.1rem; }
+  .mitos-box ul { padding-left: 1.1rem; font-size: .85rem; line-height: 1.75; }
+
+  /* ── NÍVEIS ── */
+  .niveis { display: flex; flex-direction: column; gap: .6rem; }
+  .nivel {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--branco); border-radius: 10px;
+    border: 1px solid #DDD8CE; padding: .9rem 1rem;
+  }
+  .nivel-badge { font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap; margin-top: 2px; }
+  .nivel-badge.baixo  { background: #D8F3DC; color: #1B4332; }
+  .nivel-badge.medio  { background: #FFF3CD; color: #664D03; }
+  .nivel-badge.alto   { background: #FFE0D0; color: #8B3A15; }
+  .nivel-badge.alerta { background: #FFCCCB; color: #7B1D1D; }
+  .nivel p { font-size: .87rem; color: var(--texto); line-height: 1.5; }
+
+  /* ── HIGIENE ── */
+  .higiene-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .passos { display: flex; flex-direction: column; gap: .8rem; }
+  .passo { display: flex; align-items: flex-start; gap: 12px; }
+  .passo-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--verde); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .84rem; flex-shrink: 0; margin-top: 3px;
+  }
+  .passo p { font-size: .9rem; color: var(--texto); }
+
+  /* ── CHECKLIST ── */
+  .checklist-box {
+    background: var(--branco); border: 2px solid var(--verde-claro);
+    border-radius: var(--radius-md); padding: 1.5rem;
+  }
+  .checklist-box h3 { font-family: var(--ff-titulo); color: var(--verde-escuro); margin-bottom: 1rem; font-size: 1.15rem; }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: .5rem 0; border-bottom: 1px solid var(--bege2);
+    cursor: pointer; user-select: none;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 20px; height: 20px; border-radius: 5px;
+    border: 2px solid var(--verde-medio); flex-shrink: 0; margin-top: 3px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .check-item.checked .check-box { background: var(--verde-medio); border-color: var(--verde-medio); }
+  .check-item.checked .check-box::after { content: '✓'; color: #fff; font-size: 13px; font-weight: 700; }
+  .check-item.checked span { color: var(--texto2); text-decoration: line-through; }
+  .check-item span { font-size: .9rem; color: var(--texto); line-height: 1.5; }
+  .check-progress { margin-top: 1.2rem; background: var(--bege2); border-radius: 20px; height: 8px; overflow: hidden; }
+  .check-bar { height: 8px; background: var(--verde-medio); border-radius: 20px; transition: width .4s ease; width: 0%; }
+  .check-label { font-size: .78rem; color: var(--texto2); margin-top: .4rem; text-align: right; }
+
+  /* ── FAQ ── */
+  .faq-list { display: flex; flex-direction: column; gap: .6rem; }
+  .faq-item { background: var(--branco); border: 1px solid #DDD8CE; border-radius: 10px; overflow: hidden; }
+  .faq-q {
+    padding: 1rem 1.2rem; font-weight: 600; font-size: .93rem;
+    color: var(--verde-escuro); cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    user-select: none;
+  }
+  .faq-q:hover { background: var(--verde-claro); }
+  .faq-q i { flex-shrink: 0; transition: transform .25s; color: var(--verde-medio); }
+  .faq-a {
+    padding: 0 1.2rem; max-height: 0; overflow: hidden;
+    transition: max-height .35s ease, padding .3s;
+    font-size: .88rem; color: var(--texto2); line-height: 1.7;
+  }
+  .faq-item.open .faq-q i { transform: rotate(180deg); }
+  .faq-item.open .faq-a { max-height: 300px; padding: .1rem 1.2rem 1rem; }
+
+  /* ── ALERTAS / CAIXAS ── */
+  .alerta {
+    background: var(--laranja-claro); border-left: 4px solid var(--laranja);
+    border-radius: 0 10px 10px 0; padding: 1rem 1.2rem; margin: 1.2rem 0;
+  }
+  .alerta strong { color: var(--laranja); font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; }
+  .alerta p { color: var(--texto); font-size: .88rem; margin-top: .3rem; line-height: 1.6; }
+  .info-box {
+    background: var(--verde-claro); border-radius: var(--radius-sm);
+    padding: 1.1rem 1.2rem; margin-top: 1.2rem;
+  }
+  .info-box strong { color: var(--verde-escuro); }
+  .info-box p { font-size: .88rem; color: var(--texto); margin-top: .35rem; }
+
+  /* ── CONTATOS ── */
+  .contato-sec { background: var(--verde-escuro); padding: 3.5rem 1.5rem; }
+  .contato-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; }
+  .contato-card {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius-md); padding: 1.2rem; text-align: center;
+  }
+  .contato-card i { font-size: 28px; color: #95D5B2; margin-bottom: .6rem; display: block; }
+  .contato-card h4 { font-weight: 600; font-size: .9rem; color: #fff; margin-bottom: .3rem; }
+  .contato-card p { font-size: .8rem; color: #B7E4C7; line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer { background: #0f2b1f; color: #B7E4C7; text-align: center; padding: 2.2rem 1.5rem; font-size: .82rem; line-height: 1.8; }
+  footer strong { color: #fff; }
+  footer .footer-inst { margin-top: .6rem; opacity: .75; font-size: .78rem; }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .nav-hamburger { display: block; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 62px; left: 0; right: 0; background: var(--verde-escuro); padding: .8rem 1.5rem 1.2rem; gap: 2px; z-index: 99; }
+    .hero { padding: 3.5rem 1.2rem 3rem; }
+    .mitos-grid { grid-template-columns: 1fr; }
+    .higiene-grid { grid-template-columns: 1fr; }
+    .ciclo-steps { gap: .3rem; }
+    .ciclo-arrow { font-size: .9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVEGAÇÃO -->
+<nav>
+  <a href="#topo" class="nav-logo"><i class="ti ti-leaf"></i> Manual do Agricultor Orgânico</a>
+  <div class="nav-links" id="nav-links">
+    <a href="#sobre">Sobre</a>
+    <a href="#especies">Espécies</a>
+    <a href="#ciclo">Transmissão</a>
+    <a href="#monitoramento">Monitorar</a>
+    <a href="#higiene">Higiene</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#faq">Dúvidas</a>
+  </div>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
+</nav>
+
+<!-- HERO -->
+<section id="topo" class="hero">
+  <div class="hero-badge"><i class="ti ti-microscope"></i> Laboratório de Malacologia · IOC/Fiocruz RJ</div>
+  <h1>Lesmas e Caracóis na <span>Produção Orgânica</span></h1>
+  <p>Guia prático para agricultores: como reconhecer, monitorar e manejar a malacofauna terrestre com segurança e responsabilidade.</p>
+
+  <div class="hero-inst">
+    <i class="ti ti-building-community"></i>
+    <div>
+      <div class="inst-label">Vínculo Institucional</div>
+      <div class="inst-nome">Fundação Oswaldo Cruz — Instituto Oswaldo Cruz (IOC)<br>Programa de Vigilância e Controle de Vetores · Rio de Janeiro</div>
+    </div>
+  </div>
+
+  <div class="hero-btns">
+    <a href="#sobre" class="btn-primary"><i class="ti ti-book-open"></i> Começar a Ler</a>
+    <a href="#checklist" class="btn-secondary"><i class="ti ti-checklist"></i> Ver Checklist</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">5</div><div class="lab">Espécies Identificadas</div></div>
+    <div class="hero-stat"><div class="num">12</div><div class="lab">Capítulos</div></div>
+    <div class="hero-stat"><div class="num">100%</div><div class="lab">Linguagem Acessível</div></div>
+  </div>
+</section>
+
+<!-- SOBRE / CAPÍTULOS -->
+<section id="sobre" style="background:var(--bege)">
+  <div class="container">
+    <div class="sec-title">Sobre este Guia</div>
+    <div class="sec-divider"></div>
+    <p class="sec-sub">Este manual foi elaborado como produto técnico do Mestrado Profissional em Vigilância e Controle de Vetores do Instituto Oswaldo Cruz (IOC/Fiocruz). Ele traduz, em linguagem acessível, os resultados de um estudo científico realizado em propriedades de agricultura orgânica sobre a presença de moluscos terrestres e sua relação com nematódeos de importância médica e veterinária.</p>
+    <div class="capitulos">
+      <div class="cap-card"><div class="cap-icon verde"><i class="ti ti-bug"></i></div><div class="cap-num">Cap. 1–2</div><div class="cap-titulo">O Que São Lesmas e Caracóis?</div><div class="cap-desc">Conheça os principais grupos e como diferenciá-los no campo.</div></div>
+      <div class="cap-card"><div class="cap-icon laranja"><i class="ti ti-virus"></i></div><div class="cap-num">Cap. 3</div><div class="cap-titulo">Nematódeos e Saúde</div><div class="cap-desc">Entenda quando e por que esses parasitos representam risco.</div></div>
+      <div class="cap-card"><div class="cap-icon verde"><i class="ti ti-eye"></i></div><div class="cap-num">Cap. 4</div><div class="cap-titulo">Como Monitorar</div><div class="cap-desc">Ferramentas e fichas práticas para inspeção semanal.</div></div>
+      <div class="cap-card"><div class="cap-icon laranja"><i class="ti ti-hand-stop"></i></div><div class="cap-num">Cap. 5</div><div class="cap-titulo">Coleta Segura</div><div class="cap-desc">Equipamentos simples e passo a passo para coletar sem risco.</div></div>
+      <div class="cap-card"><div class="cap-icon verde"><i class="ti ti-plant"></i></div><div class="cap-num">Cap. 6</div><div class="cap-titulo">Prevenção Orgânica</div><div class="cap-desc">Manejo ambiental compatível com a agroecologia.</div></div>
+      <div class="cap-card"><div class="cap-icon laranja"><i class="ti ti-droplet"></i></div><div class="cap-num">Cap. 7</div><div class="cap-titulo">Higiene Pós-Colheita</div><div class="cap-desc">Lavagem correta de alface, morango e outras hortaliças.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPÉCIES -->
+<section id="especies" style="background:var(--branco)">
+  <div class="container">
+    <div class="sec-title">Espécies Encontradas no Estudo</div>
+    <div class="sec-divider"></div>
+    <p class="sec-sub">Estas cinco espécies foram identificadas em propriedades de agricultura orgânica pelo Laboratório de Malacologia do IOC/Fiocruz.</p>
+    <div class="especies-grid">
+      <div class="especie-card">
+        <div class="especie-foto">🐌</div>
+        <div class="especie-info">
+          <div class="especie-nome">Bradybaena similaris</div>
+          <div class="especie-tipo">Caracol com concha globosa · Muito comum em hortaliças</div>
+        </div>
+      </div>
+      <div class="especie-card">
+        <div class="especie-foto">🐚</div>
+        <div class="especie-info">
+          <div class="especie-nome">Cornu aspersum</div>
+          <div class="especie-tipo">Caracol europeu · Concha com padrão manchado</div>
+        </div>
+      </div>
+      <div class="especie-card">
+        <div class="especie-foto">🐛</div>
+        <div class="especie-info">
+          <div class="especie-nome">Sarasinula linguaeformis</div>
+          <div class="especie-tipo">Lesma achatada · Encontrada em solo úmido</div>
+        </div>
+      </div>
+      <div class="especie-card">
+        <div class="especie-foto">🔵</div>
+        <div class="especie-info">
+          <div class="especie-nome">Meghimatium pictum</div>
+          <div class="especie-tipo">Lesma exótica asiática · Corpo manchado</div>
+        </div>
+      </div>
+      <div class="especie-card">
+        <div class="especie-foto">🪱</div>
+        <div class="especie-info">
+          <div class="especie-nome">Deroceras laeve</div>
+          <div class="especie-tipo">Lesma pequena cinza · Muito comum em cultivos</div>
+        </div>
+      </div>
+    </div>
+    <div class="alerta">
+      <strong>📷 Como fotografar para identificação</strong>
+      <p>Coloque uma moeda ao lado para indicar o tamanho, fotografe de cima e de lado com boa iluminação natural. Anote local, cultura próxima e data. Guarde em pasta separada por data!</p>
+    </div>
+  </div>
+</section>
+
+<!-- CICLO -->
+<section id="ciclo" style="background:var(--bege)">
+  <div class="container">
+    <div class="sec-title">Como Funciona a Transmissão?</div>
+    <div class="sec-divider"></div>
+    <p class="sec-sub">Entender o ciclo é fundamental para saber qual é o risco real — e o que é apenas mito.</p>
+    <div class="ciclo-box">
+      <h3>Ciclo dos Angiostrongilídeos</h3>
+      <div class="ciclo-steps">
+        <div class="ciclo-step"><span class="emoji">🐀</span><div class="label">Roedor infectado<br>(hospedeiro definitivo)</div></div>
+        <div class="ciclo-arrow">→</div>
+        <div class="ciclo-step"><span class="emoji">🐌</span><div class="label">Lesma/caracol<br>(larvas se desenvolvem)</div></div>
+        <div class="ciclo-arrow">→</div>
+        <div class="ciclo-step"><span class="emoji">🥬</span><div class="label">Vegetal contaminado<br>ou molusco ingerido</div></div>
+        <div class="ciclo-arrow">→</div>
+        <div class="ciclo-step"><span class="emoji">👤</span><div class="label">Infecção humana<br>(hospedeiro acidental)</div></div>
+      </div>
+    </div>
+    <div class="mitos-grid">
+      <div class="mitos-box" style="background:#D8F3DC; border-left: 4px solid var(--verde-medio);">
+        <strong style="color:var(--verde-escuro); font-size:.82rem; text-transform:uppercase; letter-spacing:.05em">✅ Verdade</strong>
+        <ul style="margin-top:.5rem; color:var(--texto);">
+          <li>Infecção ocorre pela ingestão</li>
+          <li>O muco pode conter larvas</li>
+          <li>Roedores são essenciais no ciclo</li>
+          <li>Boa higiene elimina o risco</li>
+        </ul>
+      </div>
+      <div class="mitos-box" style="background:var(--laranja-claro); border-left: 4px solid var(--laranja);">
+        <strong style="color:var(--laranja); font-size:.82rem; text-transform:uppercase; letter-spacing:.05em">❌ Mito</strong>
+        <ul style="margin-top:.5rem; color:var(--texto);">
+          <li>Todo caracol transmite doença</li>
+          <li>Toque na pele já transmite</li>
+          <li>Orgânicos têm mais risco</li>
+          <li>Sal é método eficaz de controle</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MONITORAMENTO -->
+<section id="monitoramento" style="background:var(--branco)">
+  <div class="container">
+    <div class="sec-title">Nível de Infestação — O Que Fazer?</div>
+    <div class="sec-divider"></div>
+    <p class="sec-sub">Identifique o nível de ocorrência na sua propriedade e adote a ação recomendada.</p>
+    <div class="niveis">
+      <div class="nivel">
+        <span class="nivel-badge baixo">Nível 1 — Baixo</span>
+        <p><strong>1 a 5 moluscos</strong> por inspeção semanal. Registre na ficha, mantenha o monitoramento. Sem ação imediata necessária.</p>
+      </div>
+      <div class="nivel">
+        <span class="nivel-badge medio">Nível 2 — Médio</span>
+        <p><strong>5 a 20 moluscos</strong> concentrados em área específica. Colete manualmente, revise o manejo ambiental e intensifique as inspeções.</p>
+      </div>
+      <div class="nivel">
+        <span class="nivel-badge alto">Nível 3 — Alto</span>
+        <p><strong>Mais de 20 moluscos</strong> ou danos visíveis nas culturas. Manejo intensivo, contato com extensão rural e vigilância ambiental.</p>
+      </div>
+      <div class="nivel">
+        <span class="nivel-badge alerta">Nível 4 — Alerta</span>
+        <p><strong>Alto número + roedores + alface/morango.</strong> Acione vigilância sanitária, assistência técnica e, se necessário, laboratório especializado.</p>
+      </div>
+    </div>
+    <div class="info-box">
+      <strong>🕐 Quando inspecionar?</strong>
+      <p>Entardecer ou manhã cedo após irrigação, dias nublados ou logo após chuva. Verifique bordas dos canteiros, embaixo de palhadas, caixas e pedras.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HIGIENE -->
+<section id="higiene" style="background:var(--bege)">
+  <div class="container">
+    <div class="sec-title">Higienização Correta</div>
+    <div class="sec-divider"></div>
+    <p class="sec-sub">Siga estes passos para garantir a segurança dos seus alimentos antes de vender ou consumir.</p>
+    <div class="higiene-grid">
+      <div>
+        <h3 style="font-family:var(--ff-titulo); color:var(--verde-escuro); margin-bottom:1rem; font-size:1.1rem;">🥬 Hortaliças Folhosas</h3>
+        <div class="passos">
+          <div class="passo"><div class="passo-num">1</div><p>Retire folhas externas danificadas ou muito sujas</p></div>
+          <div class="passo"><div class="passo-num">2</div><p>Lave folha por folha em água corrente</p></div>
+          <div class="passo"><div class="passo-num">3</div><p>Mergulhe em solução: 1 colher de sopa de água sanitária (2–2,5%) por 1 litro de água</p></div>
+          <div class="passo"><div class="passo-num">4</div><p>Deixe de molho por 15 minutos</p></div>
+          <div class="passo"><div class="passo-num">5</div><p>Enxágue em água corrente limpa e consuma</p></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:var(--ff-titulo); color:var(--laranja); margin-bottom:1rem; font-size:1.1rem;">🍓 Morangos</h3>
+        <div class="passos">
+          <div class="passo"><div class="passo-num" style="background:var(--laranja)">1</div><p>Lave <strong>somente antes do consumo</strong>, nunca antes de armazenar</p></div>
+          <div class="passo"><div class="passo-num" style="background:var(--laranja)">2</div><p>Retire o cabinho <strong>somente após lavar</strong></p></div>
+          <div class="passo"><div class="passo-num" style="background:var(--laranja)">3</div><p>Use peneira e água corrente com movimentos suaves</p></div>
+          <div class="passo"><div class="passo-num" style="background:var(--laranja)">4</div><p>Oriente consumidores na feira: lavar antes de comer</p></div>
+        </div>
+        <div class="alerta">
+          <strong>⚠ Atenção</strong>
+          <p>Não deixe morangos de molho: altera o sabor e a textura do fruto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section id="checklist" style="background:var(--branco)">
+  <div class="container">
+    <div class="sec-title">Checklist Semanal</div>
+    <div class="sec-divider"></div>
+    <p class="sec-sub">Marque os itens concluídos na sua inspeção semanal da propriedade. O progresso é salvo enquanto a página estiver aberta.</p>
+    <div class="checklist-box">
+      <h3><i class="ti ti-clipboard-check" style="color:var(--verde-medio); margin-right:6px"></i>Inspeção da Semana</h3>
+      <div id="checklist-items">
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Inspecionei canteiros de alface nas bordas e interior das plantas</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Verifiquei embaixo de palhadas, lonas e restos vegetais</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Observei área de morangueiras (embaixo dos frutos e folhas baixeiras)</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Verifiquei a presença de roedores (fezes, tocas, rastros)</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Recolhi e descartei corretamente os moluscos encontrados</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Higienizei ferramentas e equipamentos utilizados na coleta</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Registrei os dados na ficha de campo (data, local, quantidade)</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Verifiquei e limpei as caixas de transporte e colheita</span></div>
+        <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Orientei trabalhadores sobre as boas práticas de higiene</span></div>
+      </div>
+      <div class="check-progress"><div class="check-bar" id="check-bar"></div></div>
+      <div class="check-label" id="check-label">0 de 9 itens concluídos</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--bege)">
+  <div class="container">
+    <div class="sec-title">Perguntas Frequentes</div>
+    <div class="sec-divider"></div>
+    <p class="sec-sub">Respostas baseadas nos estudos do Laboratório de Malacologia do IOC/Fiocruz.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Toda lesma ou caracol transmite doença? <i class="ti ti-chevron-down"></i></div>
+        <div class="faq-a">Não. A grande maioria das espécies não é hospedeira dos parasitos de importância médica. A transmissão requer que o molusco seja hospedeiro intermediário E que haja roedores infectados na área. O risco existe, mas não é universal nem inevitável.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Posso tocar em caracóis com a mão? <i class="ti ti-chevron-down"></i></div>
+        <div class="faq-a">Evite o contato direto sem proteção, especialmente em áreas com histórico de roedores. Use luvas sempre que for coletar ou manipular moluscos. Após qualquer contato, lave bem as mãos com água e sabão por pelo menos 20 segundos.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">O muco (gosma) transmite doença? <i class="ti ti-chevron-down"></i></div>
+        <div class="faq-a">O muco pode conter larvas em moluscos infectados. Por isso, vegetais que tiveram contato com muco devem ser higienizados adequadamente antes do consumo. O contato com a pele não é a via principal de transmissão, mas higienize sempre as mãos após qualquer contato.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Produtos orgânicos têm mais risco que convencionais? <i class="ti ti-chevron-down"></i></div>
+        <div class="faq-a">Não necessariamente. Pode haver maior presença de moluscos em campo, mas as boas práticas de higiene tornam o produto final seguro para consumo. O risco depende das práticas de manejo e higiene, não do sistema de produção em si.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Posso usar sal para matar lesmas? <i class="ti ti-chevron-down"></i></div>
+        <div class="faq-a">Não é recomendado. O sal provoca sofrimento nos animais, não é uma solução eficaz de controle e pode prejudicar a microbiota benéfica do solo. Prefira a coleta manual com luvas e descarte adequado conforme orientação sanitária local.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">O que fazer se encontrar muitos moluscos de repente? <i class="ti ti-chevron-down"></i></div>
+        <div class="faq-a">Registre a ocorrência, fotografe e acione a assistência técnica ou a vigilância ambiental do seu município. Intensifique o monitoramento e verifique se há presença simultânea de roedores na propriedade. Guarde os registros para repassar aos técnicos.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Como proteger consumidores sem gerar medo? <i class="ti ti-chevron-down"></i></div>
+        <div class="faq-a">Seja transparente e tranquilo. Informe que seus produtos são produzidos com boas práticas e que todos os alimentos — orgânicos ou não — devem ser higienizados antes do consumo. Uma comunicação clara e sem alarmismo fortalece a confiança do consumidor.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUANDO ACIONAR -->
+<section class="contato-sec">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:2rem">
+      <div style="font-family:var(--ff-titulo); color:#fff; font-size:1.7rem; margin-bottom:.3rem">Quando Pedir Ajuda?</div>
+      <p style="color:#95D5B2; font-size:.95rem">Acione estes recursos nas situações indicadas</p>
+    </div>
+    <div class="contato-grid">
+      <div class="contato-card">
+        <i class="ti ti-tractor"></i>
+        <h4>Extensão Rural / EMATER</h4>
+        <p>Orientações técnicas sobre manejo na propriedade e identificação de espécies no campo</p>
+      </div>
+      <div class="contato-card">
+        <i class="ti ti-shield-check"></i>
+        <h4>Vigilância Ambiental</h4>
+        <p>Quando houver grande número de moluscos associados à presença de roedores</p>
+      </div>
+      <div class="contato-card">
+        <i class="ti ti-building-hospital"></i>
+        <h4>Unidade de Saúde</h4>
+        <p>Sintomas neurológicos (dor de cabeça intensa, rigidez de nuca) após ingestão de alimentos crus</p>
+      </div>
+      <div class="contato-card">
+        <i class="ti ti-microscope"></i>
+        <h4>IOC / Fiocruz RJ</h4>
+        <p>Identificação de espécies e parceria em vigilância participativa em saúde</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Manual para Agricultores Orgânicos: Malacofauna Terrestre e Segurança Alimentar</strong></p>
+  <div class="footer-inst">
+    Fundação Oswaldo Cruz · Instituto Oswaldo Cruz (IOC) · Rio de Janeiro<br>
+    Programa de Pós-Graduação em Vigilância e Controle de Vetores · Laboratório de Malacologia<br>
+    Produto Técnico Tecnológico — Mestrado Profissional · 2025
+  </div>
+  <p style="margin-top:.8rem; opacity:.6; font-size:.75rem">Disponível gratuitamente no Repositório ARCA/Fiocruz · Reprodução autorizada para fins educativos com citação da fonte</p>
+</footer>
+
+<script>
+  /* Hamburger */
+  document.getElementById('hamburger').addEventListener('click', function() {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+
+  /* Checklist */
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+    const items = document.querySelectorAll('.check-item');
+    const done  = document.querySelectorAll('.check-item.checked').length;
+    const pct   = Math.round((done / items.length) * 100);
+    document.getElementById('check-bar').style.width = pct + '%';
+    document.getElementById('check-label').textContent = done + ' de ' + items.length + ' itens concluídos';
+  }
+
+  /* FAQ */
+  function toggleFaq(el) {
+    const item   = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* Smooth highlight active nav link */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.background = a.getAttribute('href') === '#' + current ? 'rgba(255,255,255,.18)' : '';
+      a.style.color      = a.getAttribute('href') === '#' + current ? '#fff' : '';
+    });
+  });
+</script>
+</body>
+</html>
